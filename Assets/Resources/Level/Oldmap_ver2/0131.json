@@ -1,0 +1,124 @@
+{
+  "Boxes": [
+    {
+      "IsStart": true,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Start",
+      "Pos": {
+        "x": 1,
+        "y": 0,
+        "z": 0.75
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0.7071068,
+        "z": 0.7071068,
+        "w": 0
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": true,
+      "Name": "Tile_End",
+      "Pos": {
+        "x": 1,
+        "y": 0,
+        "z": 1.25
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Basic",
+      "Pos": {
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    }
+  ],
+  "Objs": [],
+  "Limits": {
+    "Main": 16,
+    "G1": 8,
+    "G2": 8
+  },
+  "Cameras": 
+  {
+    "Main Camera": 
+    {
+      "Pos": {
+        "x": 0.6112234,
+        "y": 0,
+        "z": 0.941141069
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 0.9999998
+    },
+    "Ingame Camera": {
+      "Pos": {
+        "x": 0.4,
+        "y": 0,
+        "z": -0.4
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 2
+    },
+    "SnapShot Camera": {
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 5
+    },
+    "UI Camera": {
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "Size": 5
+    }
+  }
+}

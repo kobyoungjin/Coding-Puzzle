@@ -1,0 +1,266 @@
+{
+  "Boxes": [
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Basic",
+      "Pos": {
+        "x": 1,
+        "y": 0,
+        "z": 2.5
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Basic",
+      "Pos": {
+        "x": 1.25,
+        "y": 0,
+        "z": 2.75
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Column",
+      "Pos": {
+        "x": 1,
+        "y": 0,
+        "z": 2.75
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": true,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Start",
+      "Pos": {
+        "x": 1.5,
+        "y": 0,
+        "z": 2.75
+      },
+      "Rotation": {
+        "x": -0.5,
+        "y": 0.5,
+        "z": 0.5,
+        "w": 0.5
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Basic",
+      "Pos": {
+        "x": 1,
+        "y": 0.25,
+        "z": 2.75
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": true,
+      "IsEnd": false,
+      "Name": "Tile_Basic_Transport01",
+      "Pos": {
+        "x": 1,
+        "y": 0,
+        "z": 2.25
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": true,
+      "IsEnd": false,
+      "Name": "Tile_Basic_Transport01",
+      "Pos": {
+        "x": 1.75,
+        "y": 0,
+        "z": 2.5
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Basic",
+      "Pos": {
+        "x": 1.75,
+        "y": 0,
+        "z": 2.25
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Basic",
+      "Pos": {
+        "x": 1.5,
+        "y": 0,
+        "z": 2
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": true,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Plague",
+      "Pos": {
+        "x": 1.75,
+        "y": 0,
+        "z": 2
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": true,
+      "Name": "Tile_End",
+      "Pos": {
+        "x": 1.25,
+        "y": 0,
+        "z": 2
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    }
+  ],
+  "Objs": [],
+  "Limits": {
+    "Main": 16,
+    "G1": 8,
+    "G2": 8
+  },
+  "Cameras": {
+    "MainCamera": {
+      "Pos": {
+        "x": 0.6382495,
+        "y": 0,
+        "z": 1.17356467
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 1.39999986
+    },
+    "IngameCamera": {
+      "Pos": {
+        "x": 1.77036178,
+        "y": 0,
+        "z": 1.98936749
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 1.39999986
+    },
+    "SnapShotCamera": {
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 5
+    },
+    "UICamera": {
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "Size": 5
+    }
+  }
+}

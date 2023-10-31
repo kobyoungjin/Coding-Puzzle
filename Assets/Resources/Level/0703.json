@@ -1,0 +1,921 @@
+{
+	"Boxes": [
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.75,
+				"y": 0,
+				"z": 0.75
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.5,
+				"y": 0,
+				"z": 0.75
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.75,
+				"y": 0,
+				"z": 0.5
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.75,
+				"y": 0,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.5,
+				"y": 0,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.5,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.25,
+				"y": 0,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": 0,
+				"y": 0,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": 0,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Basic",
+			"Pos": {
+				"x": 0.25,
+				"y": 0,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": false,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": true,
+			"Name": "Tile_End",
+			"Pos": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"Rotation": {
+				"x": -0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": 0.7071068
+			}
+		},
+		{
+			"IsStart": true,
+			"IsPlague": false,
+			"IsTransport": false,
+			"IsEnd": false,
+			"Name": "Tile_Start",
+			"Pos": {
+				"x": -0.25,
+				"y": 0,
+				"z": 0.75
+			},
+			"Rotation": {
+				"x": -0.5,
+				"y": 0.5,
+				"z": 0.5,
+				"w": 0.5
+			}
+		}
+	],
+	"Objs": [
+		{
+			"Name": "BoringMachine",
+			"Pos": {
+				"x": -0.75,
+				"y": 0,
+				"z": 0
+			},
+			"Rotation": {
+				"x": 0.7071068,
+				"y": 0,
+				"z": 0,
+				"w": -0.7071068
+			}
+		},
+		{
+			"Name": "BoringMachine",
+			"Pos": {
+				"x": -1,
+				"y": 0,
+				"z": 0.75
+			},
+			"Rotation": {
+				"x": -0.5,
+				"y": 0.5,
+				"z": 0.5,
+				"w": 0.5
+			}
+		},
+		{
+			"Name": "BoringMachine",
+			"Pos": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0.5,
+				"y": 0.5,
+				"z": 0.5,
+				"w": -0.5
+			}
+		},
+
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.75,
+				"y": 0.116,
+				"z": 0.75
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.5,
+				"y": 0.116,
+				"z": 0.75
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.75,
+				"y": 0.116,
+				"z": 0.5
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.75,
+				"y": 0.116,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.5,
+				"y": 0.116,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean01",
+			"Pos": {
+				"x": -0.5,
+				"y": 0.366,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -1,
+				"y": 0,
+				"z": 0,
+				"w": 0
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.116,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean01",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.366,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -1,
+				"y": 0,
+				"z": 0,
+				"w": 0
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0,
+				"y": 0.116,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean01",
+			"Pos": {
+				"x": 0,
+				"y": 0.366,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": -1,
+				"y": 0,
+				"z": 0,
+				"w": 0
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0.25,
+				"y": 0.116,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0,
+				"y": 0.116,
+				"z": 0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.116,
+				"z": 0.75
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -1.0,
+				"y": 0.116,
+				"z": 0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -1.0,
+				"y": 0.116,
+				"z": 0.25
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -1.0,
+				"y": 0.116,
+				"z": 0.5
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -1.0,
+				"y": 0.116,
+				"z": 1.0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.75,
+				"y": 0.116,
+				"z": 1
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.5,
+				"y": 0.116,
+				"z": 0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.5,
+				"y": 0.116,
+				"z": 0.5
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.5,
+				"y": 0.116,
+				"z": 1.0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.116,
+				"z": 0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.116,
+				"z": 0.5
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.116,
+				"z": 1.0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0,
+				"y": 0.116,
+				"z": 0.5
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0,
+				"y": 0.116,
+				"z": 0.75
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0.25,
+				"y": 0.116,
+				"z": 0
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0.25,
+				"y": 0.116,
+				"z": 0.5
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "ocean02",
+			"Pos": {
+				"x": 0.25,
+				"y": 0.116,
+				"z": 0.75
+			},
+			"Scale": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.25
+			},
+			"Rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		},
+		{
+			"Name": "dorm",
+			"Pos": {
+				"x": -0.25,
+				"y": 0.25,
+				"z": 0
+			},
+			"Scale": {
+				"x": 1.75,
+				"y": 1.75,
+				"z": 1.75
+			},
+			"Rotation": {
+				"x": -1,
+				"y": 0,
+				"z": 0,
+				"w": 0
+			}
+		},
+		{
+			"Name": "tube",
+			"Pos": {
+				"x": 0.25,
+				"y": 0.25,
+				"z": 0.75
+			},
+			"Scale": {
+				"x": 1.75,
+				"y": 1.75,
+				"z": 1.75
+			},
+			"Rotation": {
+				"x": -1,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			}
+		}
+	],
+	"Limits": {
+		"Main": 8,
+		"G1": 4,
+		"G2": 0
+	},
+	"Cameras": {
+		"MainCamera": {
+			"Pos": {
+				"x": 0.5422387,
+				"y": 0,
+				"z": 0.8285598
+			},
+			"Rotation": {
+				"x": 0,
+				"y": -0.382683426,
+				"z": 0,
+				"w": 0.923879564
+			},
+			"Size": 1.8
+		},
+		"IngameCamera": {
+			"Pos": {
+				"x": 0.28,
+				"y": 0,
+				"z": -0.28
+			},
+			"Rotation": {
+				"x": 0,
+				"y": -0.382683426,
+				"z": 0,
+				"w": 0.923879564
+			},
+			"Size": 2.1
+		},
+		"SnapShotCamera": {
+			"Pos": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"Rotation": {
+				"x": 0,
+				"y": -0.382683426,
+				"z": 0,
+				"w": 0.923879564
+			},
+			"Size": 5
+		}
+	}
+}

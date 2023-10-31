@@ -1,0 +1,155 @@
+{
+  "Boxes": [
+    {
+      "IsStart": false,
+      "IsPlague": true,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Plague",
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": -0.5
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": true,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Plague",
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": -0.25
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": false,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": true,
+      "Name": "Tile_End",
+      "Pos": {
+        "x": 0.25,
+        "y": 0,
+        "z": -0.25
+      },
+      "Rotation": {
+        "x": -0.7071068,
+        "y": 0,
+        "z": 0,
+        "w": 0.7071068
+      }
+    },
+    {
+      "IsStart": true,
+      "IsPlague": false,
+      "IsTransport": false,
+      "IsEnd": false,
+      "Name": "Tile_Start",
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": -0.75
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0.7071068,
+        "z": 0.7071068,
+        "w": 0
+      }
+    }
+  ],
+  "Objs": [
+    {
+      "Name": "BoringMachine",
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.7071068,
+        "z": -0.7071068,
+        "w": 0
+      }
+    }
+  ],
+  "Limits": {
+    "Main": 16,
+    "G1": 8,
+    "G2": 8
+  },
+  "Cameras": {
+    "MainCamera": {
+      "Pos": {
+        "x": -0.172801852,
+        "y": 0,
+        "z": -0.331712276
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0.382683456,
+        "z": 0,
+        "w": -0.923879564
+      },
+      "Size": 0.799999833
+    },
+    "IngameCamera": {
+      "Pos": {
+        "x": 0.338885427,
+        "y": 0,
+        "z": -0.70361805
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 1.19999981
+    },
+    "SnapShotCamera": {
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": -0.382683426,
+        "z": 0,
+        "w": 0.923879564
+      },
+      "Size": 5
+    },
+    "UICamera": {
+      "Pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "Rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "Size": 5
+    }
+  }
+}
