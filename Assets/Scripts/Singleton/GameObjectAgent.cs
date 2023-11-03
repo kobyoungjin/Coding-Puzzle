@@ -146,7 +146,6 @@ namespace Robot.Singleton
 
         void internalSetActive(GameObject guiObject, bool value)
         {
-            
             if (guiObject) guiObject.SetActive(value);
         }
 

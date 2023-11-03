@@ -130,6 +130,25 @@ public class CharactersManager : MonoBehaviour
                 var newPart = parentOfPart.GetChild(0).gameObject;
                 ActivePart = newPart;
                 newPart.SetActive(true);
+
+                if(activatePurchases.Count != 0)
+                {
+                    if (activatePurchases[i].state && activatePurchases[i].name == partName)
+                    {
+                        GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"].SetActive(true);
+                        GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(false);
+
+                        ChangeShaderColor(new Color(1f, 1f, 1f, 1f));
+                    }
+                    else if(!activatePurchases[i].state && activatePurchases[i].name == partName)
+                    {
+                        GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"].SetActive(false);
+                        GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(true);
+
+                        ChangeShaderColor(new Color(0, 0, 0, 1f));
+                    }
+                }
+
                 return newPart;
             }
         }
@@ -149,5 +168,36 @@ public class CharactersManager : MonoBehaviour
     public ActivatePurchase[] GetActivatePurchases()
     {
         return activatePurchases.ToArray();
+    }
+
+    public void ChangeData(string name, bool type)  // false 바꿔주는 함수
+    {
+        for (int i = 0; i < activatePurchases.Count; i++)
+        {
+            if(activatePurchases[i].name == name)
+            {
+                ActivatePurchase temp = activatePurchases[i];
+                temp.state = type;
+                activatePurchases[i] = temp;
+            }
+        }
+    }
+
+    public void ChangeShaderColor(Color color)
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            GameObject child = this.transform.GetChild(i).transform.GetChild(0).transform.GetChild(0).gameObject;
+
+            if (child.name == "Mesh")
+            {
+                child.transform.GetChild(0).GetComponent<Renderer>().material.SetColor("_BaseColor", color);
+                child.transform.GetChild(0).GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+                return;
+            }
+
+            child.GetComponent<Renderer>().material.SetColor("_BaseColor", color);
+            child.GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+        }
     }
 }
