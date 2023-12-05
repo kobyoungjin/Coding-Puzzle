@@ -857,22 +857,28 @@ namespace Robot.GUI
                 {
                     //GameManager.Instance.transition();
                     GameObjectAgent.Instance.getComponent<GameManager>("UI").transition();
-                    for (int i = 0; i < activePart.Length; i++)
+
+                    if(selectedRobot.name.Contains("bot"))
+                    {
+                        for (int i = 0; i < activePart.Length; i++)
+                        {
+                            if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"].gameObject.activeSelf)
+                            {
+                                AnimationAgent.Instance.setInteger(activePart[i].name, "State", 9);
+                            }
+                            else activePart[i].SetActive(false);
+                            activePart[i] = null;
+                        }
+                    }
+                    else
                     {
                         if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"].gameObject.activeSelf)
                         {
-                            AnimationAgent.Instance.setInteger(activePart[i].name, "State", 9);
+                            AnimationAgent.Instance.setInteger(activeCharacter.name, "State", 9);
                         }
-                        else activePart[i].SetActive(false);
-                        activePart[i] = null;
-                    }
-
-                    if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"].gameObject.activeSelf)
-                    {
-                        AnimationAgent.Instance.setInteger(activeCharacter.name, "State", 9);
-                    }
-                    else activeCharacter.SetActive(false);
-                    activeCharacter = null;
+                        else activeCharacter.SetActive(false);
+                        activeCharacter = null;
+                    }                  
 
 
                     GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/1_Lobby"], true, GameManager.Close + GameManager.Delay);
