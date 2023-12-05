@@ -525,6 +525,8 @@ namespace Robot.GUI
                 {
                     if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Purchase"].gameObject.activeSelf) return;
 
+                    Money money = GUIAgent.Instance.GuiObjects["UI/Money"].GetComponent<Money>();
+                    money.PurchaseCharacter(300);
                     var activates = scriptOfCharacter.GetActivatePurchases();
                     for (int i = 0; i < activates.Length; i++)
                     {

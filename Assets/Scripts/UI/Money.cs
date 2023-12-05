@@ -8,7 +8,7 @@ using Robot.Singleton;
 
 public class Money : MonoBehaviour
 {
-    private int c_money { get; set; }
+    public int c_money { get; set; }
     private int max_money = 99999;
 
     Money money;
@@ -68,5 +68,10 @@ public class Money : MonoBehaviour
         //Debug.Log("°³¼ö"+ cnt);
 
         return cnt;
+    }
+
+    internal void PurchaseCharacter(int money)
+    {
+        this.money.c_money -= money;
     }
 }
