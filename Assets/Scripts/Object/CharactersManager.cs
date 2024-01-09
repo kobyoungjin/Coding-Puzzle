@@ -78,7 +78,6 @@ public class CharactersManager : MonoBehaviour
                 if (j == 0 && part.name.Contains("1bear")) activate(parent.name);
                 else part.SetActive(false);
 
-
                 character.Add(part);
             }
         }

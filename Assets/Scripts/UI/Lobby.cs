@@ -196,6 +196,8 @@ namespace Robot.GUI
                     //if (customizing.nameOfSelected != null) //선택된 로봇이 있다면
                     //    storage.loadPart(customizing.nameOfSelected); //선택된 로봇의 파츠를 불러온다
                     var partsManager = parts.GetComponent<PartsManager>();
+                    var characterManager = characters.GetComponent<CharactersManager>();
+
                     if (selectedRobot.transform.childCount == 0)
                     {  // 기초 로봇 로딩
                         partsManager.activate("bot_head_1black");
@@ -211,7 +213,14 @@ namespace Robot.GUI
                         Transform selectedRobotParent = selectedRobot.transform.GetChild(0);
                         for (int i = 0; i < selectedRobotParent.childCount; i++)
                         {
-                            var newPart = partsManager.activate(selectedRobotParent.GetChild(i).name);
+                            GameObject newPart = null;
+
+                            if (selectedRobotParent.GetChild(i).name.Contains("bot"))
+                                newPart = partsManager.activate(selectedRobotParent.GetChild(i).name);
+                            else
+                                newPart = characterManager.activate(selectedRobotParent.GetChild(0).name);
+
+                            Debug.Log(newPart);
                             newPart.transform.localScale = selectedRobotParent.GetChild(i).localScale;
                             newPart.GetComponentInChildren<Renderer>().material = selectedRobotParent.GetChild(i).GetComponentInChildren<Renderer>().material;
                         }

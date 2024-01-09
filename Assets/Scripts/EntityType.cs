@@ -117,6 +117,15 @@ namespace EntityType
             Rotation = rotation;
         }
 
+        public Part(string name, Color colorA, Vector3 position, Vector3 scale, Quaternion rotation)
+        {
+            Name = name.Split('/')[0];
+            ColorA = colorA;
+            Position = position;
+            Scale = scale;
+            Rotation = rotation;
+        }
+
     }
 
     [JsonFx.Json.JsonOptIn]
@@ -124,6 +133,7 @@ namespace EntityType
     {
         [JsonFx.Json.JsonMember]
         public Part[] Parts { get; set; }
+        public Part Part { get; set; }
 
         [JsonFx.Json.JsonMember]
         public List<StickerInfo> StickerMesh { get; set; }
@@ -141,35 +151,50 @@ namespace EntityType
         {
             selectedRobotName = name;
             StickerMesh = new List<StickerInfo>();
-            Parts = new Part[6];
+            
             StickerMesh.Clear();
             int index = 0;
-            var activePart = bot.GetComponent<PartsManager>().ActiveParts;
-            for (int i = 0; i < activePart.Length; i++)
+            if(bot.name == "Characters")
             {
-                var part = activePart[i];
+                var activePart = bot.GetComponent<CharactersManager>().ActivePart;
 
-                if (part == null || part.gameObject.activeSelf == false) continue;
+                if (activePart == null || activePart.gameObject.activeSelf == false) return;
 
-                for (int j = 0; j < Constants.stickerParent.Length; j++)
-                {
-                    var stickerParent = part.transform.Find(Constants.stickerParent[j]);
-                    for (int k = 0; k < stickerParent.childCount; k++)
-                    {
-                        var sticker = stickerParent.GetChild(k);
-                        if (sticker.name.Contains("Sticker") == false) continue;
-
-                        StickerMesh.Add(sticker.GetComponent<DecalSystem.Decal>().Info);
-                    }
-                }
-                #region 수정필요 Ziwon
-                var colorA = part.transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().material.GetColor("_Parts1Color");
-                var colorB = part.transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().material.GetColor("_Parts2Color");
-                var colorC = part.transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().material.GetColor("_Parts3Color");
-                #endregion
-                Parts[index] = new Part(part.transform.parent.name + "/" + part.transform.name, colorA, colorB, colorC, part.transform.localPosition, part.transform.lossyScale, part.transform.localRotation);
-                index++;
+                var colorA = activePart.transform.GetChild(0).GetComponent<Renderer>().material.GetColor("_BaseColor");
+                Part = new Part(activePart.transform.parent.name + "/" + activePart.transform.name, colorA, activePart.transform.localPosition, activePart.transform.lossyScale, activePart.transform.localRotation);
             }
+            else
+            {
+                Parts = new Part[6];
+                var activePart = bot.GetComponent<PartsManager>().ActiveParts;
+
+                for (int i = 0; i < activePart.Length; i++)
+                {
+                    var part = activePart[i];
+
+                    if (part == null || part.gameObject.activeSelf == false) continue;
+
+                    for (int j = 0; j < Constants.stickerParent.Length; j++)
+                    {
+                        var stickerParent = part.transform.Find(Constants.stickerParent[j]);
+                        for (int k = 0; k < stickerParent.childCount; k++)
+                        {
+                            var sticker = stickerParent.GetChild(k);
+                            if (sticker.name.Contains("Sticker") == false) continue;
+
+                            StickerMesh.Add(sticker.GetComponent<DecalSystem.Decal>().Info);
+                        }
+                    }
+                    #region 수정필요 Ziwon
+                    var colorA = part.transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().material.GetColor("_Parts1Color");
+                    var colorB = part.transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().material.GetColor("_Parts2Color");
+                    var colorC = part.transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().material.GetColor("_Parts3Color");
+                    #endregion
+                    Parts[index] = new Part(part.transform.parent.name + "/" + part.transform.name, colorA, colorB, colorC, part.transform.localPosition, part.transform.lossyScale, part.transform.localRotation);
+                    index++;
+                }
+            }
+            
         }
     } // class BotInfo
 

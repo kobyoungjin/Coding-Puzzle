@@ -333,7 +333,7 @@ public class GameManager : MonoBehaviour
             newBot.SetActive(true);
             newBot.name = nameOfBots[0];
             newBot.transform.SetParent(robot.transform);
-            GameObjectAgent.Instance.getComponent<Storage>(GUIAgent.Instance.GuiObjects["UI/6_Storage"]).loadPart2(nameOfBots[0]);  //창고
+           // GameObjectAgent.Instance.getComponent<Storage>(GUIAgent.Instance.GuiObjects["UI/6_Storage"]).loadPart2(nameOfBots[0]);  //창고
         }
 
         string[] nameOfSprites = PlayerPrefs.GetString("nameOfSprite").Split('/');
