@@ -56,7 +56,8 @@ namespace Robot.GUI
             }
         }
 
-        internal int MinButtonNum { get; set; } 
+        internal int MinButtonNum { get; set; }
+        internal readonly string[] nameOfParts = { "Head", "Body", "Arm_Left", "Arm_Right", "Leg_Left", "Leg_Right" };
 
         void Update()
         {
@@ -115,6 +116,7 @@ namespace Robot.GUI
 
                 var selected = button.transform.Find("Selected").gameObject;
                 var subImage = button.transform.Find("Image").gameObject;
+                var chain = button.transform.Find("Chain").gameObject;
 
                 int index = i;
 
@@ -236,8 +238,21 @@ namespace Robot.GUI
                 
                 if (subImageNameContains == "Characters".ToLower())
                 {
-                    subImage.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
+                    subImage.transform.localScale = new Vector3(0.9f, 0.9f, 0.9f);
                     subImage.GetComponent<Image>().color = new Color(0, 0, 0, 1f);
+                }
+
+                for (int j = 0; j < nameOfParts.Length; j++)
+                {
+                    if (subImageNameContains == nameOfParts[j].ToLower())
+                    {
+                        chain.SetActive(false);
+                    }
+                }
+
+                if(subImageNameContains == "color")
+                {
+                    chain.SetActive(false);
                 }
 
                 buttons.Add(button);

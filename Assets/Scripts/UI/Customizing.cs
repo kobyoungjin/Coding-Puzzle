@@ -15,7 +15,7 @@ namespace Robot.GUI
     {
         internal static readonly string[] nameOfParts = { "Head", "Body", "Arm_Left", "Arm_Right", "Leg_Left", "Leg_Right" };
         internal static readonly string[] nameOfColors = { "A", "B", "C" };
-        readonly string[] customizingPanel = { "Parts", "Characters", "Color", "Scale" }; //, "Sticker" };
+        readonly string[] customizingPanel = { "Parts", "Characters", "Gacha", "Color", "Scale" }; //, "Sticker" };
 
         struct ScaleInfo
         {
@@ -160,6 +160,7 @@ namespace Robot.GUI
             {
                 goToBack();
             }
+
         }
 
         void Start()
@@ -202,7 +203,7 @@ namespace Robot.GUI
             for (int i = 0; i < characters.transform.childCount; i++)
             {
                 var parentOfPart = characters.transform.GetChild(i);
-                              
+
                 scriptOfCharacter.AddPurchaseData(parentOfPart.name, false);
                 //var activatess = scriptOfCharacter.GetActivatePurchases();
                 //Debug.Log(activatess[i].state);
@@ -514,8 +515,9 @@ namespace Robot.GUI
                         GameObjectAgent.Instance.setActive(activePart[i], true);
                     }
 
-                    GameObjectAgent.Instance.setActive(activeCharacter, false);
-                    GameObjectAgent.Instance.setActive(activeCharacter, true);
+                    var activechar = characters.GetComponent<CharactersManager>().ActivePart;
+                    GameObjectAgent.Instance.setActive(activechar, false);
+                    GameObjectAgent.Instance.setActive(activechar, true);
 
 
                     GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame"], false);
@@ -526,10 +528,27 @@ namespace Robot.GUI
 
                 GUIAgent.Instance.addListener("UI", "2_Customizing/Button/Purchase", () =>
                 {
+                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/Purchase_UIBox"].SetActive(true);
+                });
+
+                GUIAgent.Instance.addListener("UI", "2_Customizing/Frame/ScrollPanel/Gacha/Box/Determine", () =>
+                {
+                    //GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha"].SetActive(true);
+                });
+
+                GUIAgent.Instance.addListener("UI", "2_Customizing/Purchase_UIBox/Box/Determine", () =>
+                {
                     if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Purchase"].gameObject.activeSelf) return;
 
                     Money money = GUIAgent.Instance.GuiObjects["UI/Money"].GetComponent<Money>();
-                    money.PurchaseCharacter(300);
+                    if(money.PurchaseCharacter(500))
+                        money.init();
+                    else
+                    {
+                        GUIAgent.Instance.GuiObjects["UI/2_Customizing/RefuseBox"].SetActive(true);
+                        return;
+                    }
+
                     var activates = scriptOfCharacter.GetActivatePurchases();
                     for (int i = 0; i < activates.Length; i++)
                     {
@@ -540,16 +559,61 @@ namespace Robot.GUI
 
                             Transform panel = GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"].transform.GetChild(0);
                             panel.GetChild(i).transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
+                            panel.GetChild(i).transform.GetChild(2).gameObject.SetActive(false);
                         }
                     }
                     GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(false);
                     GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"].SetActive(true);
+                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/Purchase_UIBox"].SetActive(false);
+                });
+
+                GUIAgent.Instance.addListener("UI", "2_Customizing/RandomGacha/Box/Check", () =>
+                {
+                    StopCoroutine(Delay());
+                    StartCoroutine(Delay());
+                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result"].SetActive(true);
+
+                    var gacha = scriptOfCharacter.GetRandomGacha();
+                    var activates = scriptOfCharacter.GetActivatePurchases();
+                    if (gacha.Length == 0) return;
+
+                    Money money = GUIAgent.Instance.GuiObjects["UI/Money"].GetComponent<Money>();
+                    if(money.PurchaseCharacter(300))
+                        money.init();
+                    else
+                    {
+                        GUIAgent.Instance.GuiObjects["UI/2_Customizing/RefuseBox"].SetActive(true);
+                        return;
+                    }
+
+                    int randNumber = Random.Range(0, gacha.Length);
+                    for (int i = 0; i < activates.Length; i++)
+                    {
+                        if (activates[i].name == gacha[randNumber].name)
+                        {
+                            scriptOfCharacter.ChangeData(activates[i].name, true);
+                            scriptOfCharacter.ChangeShaderColor(new Color(1f, 1f, 1f, 1f));
+
+                            Transform panel = GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"].transform.GetChild(0);
+                            panel.GetChild(i).transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
+                            panel.GetChild(i).transform.GetChild(2).gameObject.SetActive(false);
+
+                            GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result/ResultImage"].GetComponent<Image>().sprite = ResourcesManager.Instance.sprites[gacha[randNumber].name];
+                            GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result/ResultImage"].GetComponent<Image>().SetNativeSize();
+                            GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result/ResultImage"].transform.localScale = new Vector3(1.4f, 1.4f, 1.4f);                            
+                        }
+                    }
+                });
+
+                GUIAgent.Instance.addListener("UI", "2_Customizing/RandomGacha/Result", () =>
+                {
+                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result"].GetComponent<Button>().interactable = false;
                 });
 
                 GUIAgent.Instance.addListener("UI", "2_Customizing/Title/Prev", () =>
-                {
-                    goToBack();
-                });
+                 {
+                     goToBack();
+                 });
 
                 for (int i = 0; i < customizingPanel.Length; i++)
                 {
@@ -596,6 +660,17 @@ namespace Robot.GUI
                             GameObjectAgent.Instance.setActive(characters, false);
                         }
 
+                        if (nameOfPanel.Contains("Gacha"))
+                        {
+
+                            GUIAgent.Instance.GuiObjects["UI/2_Customizing/TextGuide/Text"].GetComponent<Text>().text = "새로운 친구들을 뽑아보아요!";
+                            GameObjectAgent.Instance.setActive("UI", "2_Customizing/Button", false);
+                            GameObjectAgent.Instance.setActive(parts, false);
+                            GameObjectAgent.Instance.setActive(characters, false);
+                        }
+                        else
+                            GameObjectAgent.Instance.setActive("UI", "2_Customizing/Button", true);
+
                         if (nameOfPanel.Contains("Characters"))
                         {
                             GUIAgent.Instance.GuiObjects["UI/2_Customizing/TextGuide/Text"].GetComponent<Text>().text = "귀여운 동물 캐릭터를 선택해봐요!";
@@ -622,11 +697,14 @@ namespace Robot.GUI
                             }
                         }
 
+
                         if (nameOfPanel.Contains("Scale"))
                         {
                             GUIAgent.Instance.GuiObjects["UI/2_Customizing/TextGuide/Text"].GetComponent<Text>().text = "로봇의 크기를 조절해보아요!";
                         }
-                        
+
+
+
                     });
                 }
 
@@ -842,16 +920,14 @@ namespace Robot.GUI
                         //Debug.Log(activeName);
                         if (activeName.Contains("bot"))
                         {
-                            Debug.Log("ssss");
                             StartCoroutine(Complete(inputField, "bot"));
                         }
                         else
                         {
-                            Debug.Log("ssssd");
                             StartCoroutine(Complete(inputField, "characters"));
                         }
                     }
-                                       
+
 
                     if (GUIAgent.Instance.GuiObjects["UI/1_Lobby"].GetComponent<Lobby>().UseTutorial)
                     {
@@ -889,11 +965,11 @@ namespace Robot.GUI
                     {
                         if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"].gameObject.activeSelf)
                         {
-                            //AnimationAgent.Instance.setInteger(activeCharacter.name, "State", 9);
+                            AnimationAgent.Instance.setInteger(activeCharacter.name, "State", 9);
                         }
                         else activeCharacter.SetActive(false);
                         activeCharacter = null;
-                    }                  
+                    }
 
 
                     GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/1_Lobby"], true, GameManager.Close + GameManager.Delay);
@@ -1074,7 +1150,7 @@ namespace Robot.GUI
                     obj = characters.GetComponent<CharactersManager>().BotInfo;
                     characters.transform.rotation = Quaternion.identity;
                 }
-               
+
                 robot.transform.rotation = Quaternion.identity;
 
                 GUIAgent.Instance.setText("UI", "2_Customizing/Complete/Panel/Text/Name", inputField.text);
@@ -1165,8 +1241,6 @@ namespace Robot.GUI
                 else if (type == "characters")
                 {
                     activeCharacter = characters.GetComponent<CharactersManager>().ActivePart;
-                    Debug.Log(activeCharacter);
-                    Debug.Log(newRobot);                    
                     activeCharacter.transform.SetParent(newRobot.transform);
                     AnimationAgent.Instance.setInteger(activeCharacter.name, "State", 0);
                 }
@@ -1184,12 +1258,14 @@ namespace Robot.GUI
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"], true);
 
 
-            string selectedObjName = null ;
+            string selectedObjName = null;
 
-            if(selectedRobot.transform.GetChild(0).childCount != 0)
+            if (selectedRobot.transform.GetChild(0).childCount != 0)
                 selectedObjName = selectedRobot.transform.GetChild(0).transform.GetChild(0).gameObject.name;
             //GameObjectAgent.Instance.getComponent<GameManager>("UI").changerSprite();
 
+            GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Gacha"].transform.GetChild(0).gameObject.SetActive(true); //가챠 변경 아이콘
+            GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Gacha"].transform.GetChild(1).gameObject.SetActive(false); //가챠 변경 아이콘
             GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Color"].transform.GetChild(0).gameObject.SetActive(true); //색 변경 아이콘
             GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Color"].transform.GetChild(1).gameObject.SetActive(false); //색 변경 아이콘
             GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Scale"].transform.GetChild(0).gameObject.SetActive(true); //스케일 조절 아이콘
@@ -1213,14 +1289,14 @@ namespace Robot.GUI
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Parts/Arm_Right"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Parts/Leg_Left"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Parts/Leg_Right"], false);
-            if(selectedObjName == null || selectedObjName.Contains("bot"))
+            if (selectedObjName == null || selectedObjName.Contains("bot"))
             {
                 GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Parts"], true);
                 GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"], false);
-                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Parts"].transform.GetChild(0).gameObject.SetActive(false); 
-                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Parts"].transform.GetChild(1).gameObject.SetActive(true); 
-                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(0).gameObject.SetActive(true); 
-                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(1).gameObject.SetActive(false); 
+                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Parts"].transform.GetChild(0).gameObject.SetActive(false);
+                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Parts"].transform.GetChild(1).gameObject.SetActive(true);
+                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(0).gameObject.SetActive(true);
+                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(1).gameObject.SetActive(false);
             }
             else
             {
@@ -1228,24 +1304,27 @@ namespace Robot.GUI
                 GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"], true);
                 GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Parts"].transform.GetChild(0).gameObject.SetActive(true);
                 GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Parts"].transform.GetChild(1).gameObject.SetActive(false);
-                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(0).gameObject.SetActive(false); 
-                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(1).gameObject.SetActive(true); 
+                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(0).gameObject.SetActive(false);
+                GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Characters"].transform.GetChild(1).gameObject.SetActive(true);
             }
-            
+
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Color"], false);
+            GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Gacha"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Scale"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Sticker"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame"], true);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Naming"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Purchase"], false);
+            GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Purchase_UIBox"], false);
+            GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Cancel"], false);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["Background/2_Customizing/Clear"], false);
 
             GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["Background/2_Customizing"], true, GameManager.Close + GameManager.Delay);
             GameObjectAgent.Instance.delaySetActive(robot, false, GameManager.Close + GameManager.Delay);
             GameObjectAgent.Instance.delaySetActive(selectedRobot, false, GameManager.Close + GameManager.Delay);
-            if(selectedObjName == null || selectedObjName.Contains("bot"))
+            if (selectedObjName == null || selectedObjName.Contains("bot"))
             {
                 GameObjectAgent.Instance.delaySetActive(parts, true, GameManager.Close + GameManager.Delay);
                 GameObjectAgent.Instance.delaySetActive(characters, false, GameManager.Close + GameManager.Delay);
@@ -1255,7 +1334,7 @@ namespace Robot.GUI
                 GameObjectAgent.Instance.delaySetActive(parts, false, GameManager.Close + GameManager.Delay);
                 GameObjectAgent.Instance.delaySetActive(characters, true, GameManager.Close + GameManager.Delay);
             }
-            GameObjectAgent.Instance.delaySetActive(gameObject, true, GameManager.Close + GameManager.Delay);           
+            GameObjectAgent.Instance.delaySetActive(gameObject, true, GameManager.Close + GameManager.Delay);
             GameObjectAgent.Instance.delaySetActive(table, true, GameManager.Close + GameManager.Delay);
             table.transform.position = new Vector3(0, -2f, 0);
             //iTween.MoveTo(table, iTween.Hash("x", 0f, "y", -2f, "delay", GameManager.Close, "time", 0));
@@ -1279,7 +1358,7 @@ namespace Robot.GUI
                 pairOfPartAndColor[activePart[i].name] = colorInfo;
             }
 
-            // 캐릭터 추가
+            //// 캐릭터 추가
             //var scrollable1 = GameObjectAgent.Instance.addComponent<GUIScrollable>(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"]);
             //if (activeCharacter.transform.parent.name != scrollable1.MinButtonName)
             //    scrollable1.matchButtonToCenter(activeCharacter.transform.parent.name);
@@ -1506,6 +1585,7 @@ namespace Robot.GUI
             streamWriter.Close();
             file.Close();
         }
+
         public string PathForDocumentsFile(string filename)
         {
             if (Application.platform == RuntimePlatform.IPhonePlayer)
@@ -1553,6 +1633,22 @@ namespace Robot.GUI
                 GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["Background/2_Customizing"], false, GameManager.Close + GameManager.Delay);
                 GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["Background/1_Lobby"], true, GameManager.Close + GameManager.Delay);
                 GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/1_Lobby"], true, GameManager.Close + GameManager.Delay);
+            }
+        }
+
+        IEnumerator Delay()  //랜덤가챠 button interactable 켜기
+        {
+            float timer = 2.0f;
+
+            while (timer > 0)
+            {
+                timer -= Time.deltaTime;
+                yield return null;
+
+                if (timer <= 0)
+                {
+                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result"].GetComponent<Button>().interactable = true;
+                }
             }
         }
 

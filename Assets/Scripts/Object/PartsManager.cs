@@ -103,7 +103,6 @@ public class PartsManager : MonoBehaviour //ObjectResourceManager
 
     public GameObject activate(string partName)
     {
-
         for (int i = 0; i < transform.childCount; i++)
         {
             var parentOfPart = transform.GetChild(i);

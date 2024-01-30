@@ -6,6 +6,7 @@ using Robot.Singleton;
 
 public class CharactersManager : MonoBehaviour
 {
+    readonly string[] nameOfCharacters = { "bear", "boar", "bunny", "cactus", "catBox", "chick", "dog", "mushroom", "penguin", "pig", "snake" };
     enum State : int { IDLE1 = 0, IDLE2, WALK, JUMP1, JUMP2, TURNLEFT, TURNRIGHT, ATTACK, SPELL, BASE };
 
     //[System.Serializable]
@@ -119,27 +120,18 @@ public class CharactersManager : MonoBehaviour
 
             if (!partName.Contains(parentOfPart.name)) continue;
 
-            if (partName.Contains(partName))
+            for (int j = 0; j < nameOfCharacters.Length; j++)
             {
-                if (ActivePart)
+                if (activatePurchases.Count != 0)
                 {
-                    ActivePart.SetActive(false);
-                }
-
-                var newPart = parentOfPart.GetChild(0).gameObject;
-                ActivePart = newPart;
-                newPart.SetActive(true);
-
-                if(activatePurchases.Count != 0)
-                {
-                    if (activatePurchases[i].state && activatePurchases[i].name == partName)
+                    if (activatePurchases[j].state && activatePurchases[j].name == partName)
                     {
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"].SetActive(true);
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(false);
 
                         ChangeShaderColor(new Color(1f, 1f, 1f, 1f));
                     }
-                    else if(!activatePurchases[i].state && activatePurchases[i].name == partName)
+                    else if (!activatePurchases[j].state && activatePurchases[j].name == partName)
                     {
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"].SetActive(false);
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(true);
@@ -147,8 +139,21 @@ public class CharactersManager : MonoBehaviour
                         ChangeShaderColor(new Color(0, 0, 0, 1f));
                     }
                 }
+            }
 
-                return newPart;
+            for (int j = 0; j < nameOfCharacters.Length; j++)
+            {
+                if (partName.Contains(nameOfCharacters[j]))
+                {
+                    if (ActivePart)
+                        ActivePart.SetActive(false);
+
+                    var newPart = parentOfPart.GetChild(0).gameObject;
+                    ActivePart = newPart;
+                    newPart.SetActive(true);
+
+                    return newPart;
+                }
             }
         }
 
@@ -167,6 +172,21 @@ public class CharactersManager : MonoBehaviour
     public ActivatePurchase[] GetActivatePurchases()
     {
         return activatePurchases.ToArray();
+    }
+
+    public ActivatePurchase[] GetRandomGacha()
+    {
+        List<ActivatePurchase> random = new List<ActivatePurchase>();
+
+        for (int i = 0; i < activatePurchases.Count; i++)
+        {
+            if (activatePurchases[i].state == false)
+            {
+                random.Add(activatePurchases[i]);
+            }
+        }
+
+        return random.ToArray();
     }
 
     public void ChangeData(string name, bool type)  // false 바꿔주는 함수
@@ -190,8 +210,11 @@ public class CharactersManager : MonoBehaviour
 
             if (child.name == "Mesh")
             {
-                child.transform.GetChild(0).GetComponent<Renderer>().material.SetColor("_BaseColor", color);
-                child.transform.GetChild(0).GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+                for (int j = 0; j < child.transform.childCount; j++)
+                {
+                    child.transform.GetChild(j).GetComponent<Renderer>().material.SetColor("_BaseColor", color);
+                    child.transform.GetChild(j).GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+                }
                 return;
             }
 

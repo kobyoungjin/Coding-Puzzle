@@ -66,6 +66,7 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Tutorial/GameStart");
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Tutorial/Customizing");
 
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Button");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Button/Left");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Button/Right");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Button/Complete");
@@ -73,6 +74,7 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Scale/Center");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/Image/Parts");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/Image/Characters");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/Image/Gacha");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/Image/Color");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/Image/Scale");
         //GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/Image/Sticker");
@@ -87,6 +89,7 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Parts/Leg_Left");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Parts/Leg_Right");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Characters");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Gacha");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Color");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Color/A");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Color/B");
@@ -97,6 +100,9 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Naming");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Complete");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase_UIBox");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RandomGacha");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RefuseBox");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Cancel");
         //GUIAgent.Instance.registerObject("UI", "2_Customizing/Frame/ScrollPanel/Scale/Number");
         /* for (int i = 0; i < GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Scale/Number"].transform.childCount; ++i)
@@ -114,6 +120,16 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Button/Storage");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Naming/Complete");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Complete/Frame/Back");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase_UIBox/Panel");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase_UIBox/Box");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase_UIBox/Box/Determine");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase_UIBox/Box/Delete");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RandomGacha/Panel");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RandomGacha/Box");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RandomGacha/Box/Check");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RandomGacha/Result");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RandomGacha/Result/ResultImage");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/RefuseBox/Delete");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Panel");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Tutorial");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Tutorial/Step 2");

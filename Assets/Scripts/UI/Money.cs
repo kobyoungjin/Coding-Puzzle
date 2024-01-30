@@ -21,6 +21,7 @@ public class Money : MonoBehaviour
 
     internal void init()
     {
+        if (money.c_money <= 0) money.c_money = 0;
         if (money.c_money > 99999) money.c_money = max_money;
 
         int cnt = SetDigit(money.c_money);
@@ -70,8 +71,13 @@ public class Money : MonoBehaviour
         return cnt;
     }
 
-    internal void PurchaseCharacter(int money)
+    internal bool PurchaseCharacter(int money)
     {
+        if (this.money.c_money - money < 0)
+            return false;
+
         this.money.c_money -= money;
+
+        return true;
     }
 }
