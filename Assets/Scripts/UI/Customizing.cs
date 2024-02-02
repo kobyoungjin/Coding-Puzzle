@@ -231,7 +231,12 @@ namespace Robot.GUI
             //    child.GetComponent<Renderer>().material.SetColor("_BaseColor", color);
             //    child.GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
             //}
-            scriptOfCharacter.ChangeShaderColor(new Color(0f, 0f, 0f, 1f));
+            for (int i = 0; i < characters.transform.childCount; i++)
+            {
+                
+                scriptOfCharacter.ChangeShaderColor(characters.transform.GetChild(i).name, new Color(0f, 0f, 0f, 1f));
+            }
+
             #endregion find object            
 
             var scrollableOfSticker = GameObjectAgent.Instance.addComponent<GUIScrollable>("UI", "2_Customizing/Frame/ScrollPanel/Sticker");
@@ -555,7 +560,8 @@ namespace Robot.GUI
                         if (activates[i].name == scroll.MinButtonName)
                         {
                             scriptOfCharacter.ChangeData(activates[i].name, true);
-                            scriptOfCharacter.ChangeShaderColor(new Color(1f, 1f, 1f, 1f));
+                            //Debug.Log(activates[i].name);
+                            scriptOfCharacter.ChangeShaderColor(activates[i].name, new Color(1f, 1f, 1f, 1f));
 
                             Transform panel = GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"].transform.GetChild(0);
                             panel.GetChild(i).transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
@@ -569,14 +575,6 @@ namespace Robot.GUI
 
                 GUIAgent.Instance.addListener("UI", "2_Customizing/RandomGacha/Box/Check", () =>
                 {
-                    StopCoroutine(Delay());
-                    StartCoroutine(Delay());
-                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result"].SetActive(true);
-
-                    var gacha = scriptOfCharacter.GetRandomGacha();
-                    var activates = scriptOfCharacter.GetActivatePurchases();
-                    if (gacha.Length == 0) return;
-
                     Money money = GUIAgent.Instance.GuiObjects["UI/Money"].GetComponent<Money>();
                     if(money.PurchaseCharacter(300))
                         money.init();
@@ -586,13 +584,21 @@ namespace Robot.GUI
                         return;
                     }
 
+                    StopCoroutine(Delay());
+                    StartCoroutine(Delay());
+                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result"].SetActive(true);
+
+                    var gacha = scriptOfCharacter.GetRandomGacha();
+                    var activates = scriptOfCharacter.GetActivatePurchases();
+                    if (gacha.Length == 0) return;
+
                     int randNumber = Random.Range(0, gacha.Length);
                     for (int i = 0; i < activates.Length; i++)
                     {
                         if (activates[i].name == gacha[randNumber].name)
                         {
                             scriptOfCharacter.ChangeData(activates[i].name, true);
-                            scriptOfCharacter.ChangeShaderColor(new Color(1f, 1f, 1f, 1f));
+                            scriptOfCharacter.ChangeShaderColor(activates[i].name, new Color(1f, 1f, 1f, 1f));
 
                             Transform panel = GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"].transform.GetChild(0);
                             panel.GetChild(i).transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
@@ -948,7 +954,7 @@ namespace Robot.GUI
                     //GameManager.Instance.transition();
                     GameObjectAgent.Instance.getComponent<GameManager>("UI").transition();
 
-                    Debug.Log(activeName);
+                    //Debug.Log(activeName);
                     if (activeName.Contains("bot"))
                     {
                         for (int i = 0; i < activePart.Length; i++)

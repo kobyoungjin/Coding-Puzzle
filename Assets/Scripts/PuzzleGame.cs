@@ -91,7 +91,14 @@ public class PuzzleGame : MonoBehaviour
 
     }
 
+    void Start()
+    {
+        GUIAgent.Instance.addListener("UI", "3_Ingame/RandomGacha/Result", () =>
+        {
+            GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result"].GetComponent<Button>().interactable = false;
 
+        });
+    }
 
     internal void init() //play 할때마다 실행됨
     {
@@ -145,7 +152,7 @@ public class PuzzleGame : MonoBehaviour
         }
         */
 
-        GUIAgent.Instance.GuiObjects["UI/3_Ingame/SoundSelect"].transform.GetChild(step-1).gameObject.SetActive(true);  // IngameBGM on
+        GUIAgent.Instance.GuiObjects["UI/3_Ingame/SoundSelect"].transform.GetChild(step - 1).gameObject.SetActive(true);  // IngameBGM on
 
         GUIAgent.Instance.setSprite("UI", "3_Ingame/Top/Image/Number_StepTens", ResourcesManager.Instance.sprites[(step / 10).ToString()]);
         GUIAgent.Instance.setSprite("UI", "3_Ingame/Top/Image/Number_Step", ResourcesManager.Instance.sprites[(step % 10).ToString()]);
@@ -1179,10 +1186,13 @@ public class PuzzleGame : MonoBehaviour
         robotAudioSource.clip = missionCompleteClip;
         robotAudioSource.PlayDelayed(0f);
 
-        
+
         // if(step ==6 && stage == 21) GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/NextUpdateInfo"], true, GameManager.Close + GameManager.Delay);
 
-        Time.timeScale = 1f; 
+        Time.timeScale = 1f;
+
+        if(GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage" + Ingame.getStepNumber + "/ScrollPanel"].transform.GetChild(Ingame.getStageNumber - 1).transform.Find("60Coin").GetComponent<Button>().enabled != false)
+            GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage" + Ingame.getStepNumber + "/ScrollPanel"].transform.GetChild(Ingame.getStageNumber - 1).transform.Find("60Coin").gameObject.SetActive(true);
 
         GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Clear"], true, GameManager.Close + GameManager.Delay);
         GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Panel"], false, GameManager.Close + GameManager.Delay);
@@ -1246,5 +1256,54 @@ public class PuzzleGame : MonoBehaviour
                 });*/
 
         //}
+        yield return new WaitForSeconds(1.0f);
+
+        if (stage >= maxStep)  // 스테이지 가챠
+        {
+            GameObject characters = GameObjectAgent.Instance.findChild("Object", "Characters");
+            var scriptOfCharacter = characters.GetComponent<CharactersManager>();
+            //StopCoroutine(Delay());
+           // StartCoroutine(Delay());
+            GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha"].SetActive(true);
+
+            var gacha = scriptOfCharacter.GetRandomGacha();
+            var activates = scriptOfCharacter.GetActivatePurchases();
+
+            int randNumber = Random.Range(0, gacha.Length);
+            for (int i = 0; i < activates.Length; i++)
+            {
+                if (activates[i].name == gacha[randNumber].name)
+                {
+                    scriptOfCharacter.ChangeData(activates[i].name, true);
+                    //scriptOfCharacter.ChangeShaderColor(new Color(1f, 1f, 1f, 1f));
+
+                    Transform panel = GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Characters"].transform.GetChild(0);
+                    panel.GetChild(i).transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
+                    panel.GetChild(i).transform.GetChild(2).gameObject.SetActive(false);
+
+                    GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result/ResultImage"].GetComponent<Image>().sprite = ResourcesManager.Instance.sprites[gacha[randNumber].name];
+                    GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result/ResultImage"].GetComponent<Image>().SetNativeSize();
+                    GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result/ResultImage"].transform.localScale = new Vector3(1.4f, 1.4f, 1.4f);
+                }
+            }
+        }
     }
+
+
+
+    //IEnumerator Delay()  //랜덤가챠 button interactable 켜기
+    //{
+    //    float timer = 2.0f;
+
+    //    while (timer > 0)
+    //    {
+    //        timer -= Time.deltaTime;
+    //        yield return null;
+
+    //        if (timer <= 0)
+    //        {
+    //            GUIAgent.Instance.GuiObjects["UI/2_Customizing/RandomGacha/Result"].GetComponent<Button>().interactable = true;
+    //        }
+    //    }
+    //}
 }

@@ -179,6 +179,14 @@ namespace Robot.GUI
                         });
                     });
 
+                    GUIAgent.Instance.addListener("UI", "7_GameStart/Planet/Steps/Stage" + numOfStep.ToString() + "/ScrollPanel/" + numOfStage.ToString() + "/60Coin", () => {
+
+                        Money money = GUIAgent.Instance.GuiObjects["UI/Money"].GetComponent<Money>();
+                        money.AddMoney(60);
+                        money.init();
+
+                    });
+
                     //숫자 셋팅
                     var numberImage = stage.transform.GetChild(0);
                     //if(numOfStage >= 10)

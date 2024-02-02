@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Workbook_Download/ScrollRect/Contents");
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Workbook_Download/ScrollRect/Contents/DownloadBox");
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Workbook_Download/ScrollRect/Contents/DownloadBox/Download_Btn");
+        GUIAgent.Instance.registerObject("UI", "1_Lobby/Workbook_Download/ScrollRect/Contents/DownloadBox/Delete_Btn");
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Setting");
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Close");
         GUIAgent.Instance.registerObject("UI", "1_Lobby/Storage");
@@ -100,6 +101,7 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Naming");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Complete");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase");
+        GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase/Image");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/Purchase_UIBox");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/RandomGacha");
         GUIAgent.Instance.registerObject("UI", "2_Customizing/RefuseBox");
@@ -188,6 +190,9 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "3_Ingame/NextUpdateInfo");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/NextUpdateInfo/UpdatePanel");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/SoundSelect");
+        GUIAgent.Instance.registerObject("UI", "3_Ingame/RandomGacha");
+        GUIAgent.Instance.registerObject("UI", "3_Ingame/RandomGacha/Result");
+        GUIAgent.Instance.registerObject("UI", "3_Ingame/RandomGacha/Result/ResultImage");
 
         GUIAgent.Instance.registerObject("UI", "4_Option");
         GUIAgent.Instance.registerObject("UI", "4_Option/Setting");
@@ -255,7 +260,9 @@ public class GameManager : MonoBehaviour
             for (int j = 0; j < GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage" + (i + 1) + "/ScrollPanel"].transform.childCount; j++)
             {
                 GUIAgent.Instance.registerObject("UI", "7_GameStart/Planet/Steps/Stage" + (i + 1) + "/ScrollPanel/" + (j + 1));
+                GUIAgent.Instance.registerObject("UI", "7_GameStart/Planet/Steps/Stage" + (i + 1) + "/ScrollPanel/" + (j + 1) +"/60Coin");
             }
+
         }
         GUIAgent.Instance.registerObject("UI", "7_GameStart/Planet/Back");
         GUIAgent.Instance.registerObject("UI", "7_GameStart/Planet/Arrow");

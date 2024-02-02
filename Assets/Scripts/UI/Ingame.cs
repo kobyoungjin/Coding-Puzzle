@@ -471,7 +471,7 @@ namespace Robot.GUI
                 {
                     GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/Money"], true, GameManager.Close + GameManager.Delay);
                     Time.timeScale = 1;
-
+                    
                     money.GetComponent<Money>().init();
 
                     goToLobby();
@@ -686,6 +686,7 @@ namespace Robot.GUI
                     GameObjectAgent.Instance.delaySetActive(level, false, GameManager.Close + GameManager.Delay);
                     GameObjectAgent.Instance.delaySetActive(gameObject, false, GameManager.Close + GameManager.Delay);
 
+                    GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/Money"], true, GameManager.Close + GameManager.Delay);
                     money.GetComponent<Money>().init();
 
                     clearBase();

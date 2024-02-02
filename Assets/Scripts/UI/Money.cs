@@ -16,7 +16,7 @@ public class Money : MonoBehaviour
     void Awake()
     {
         money = new Money();
-        money.c_money = 99999;
+        money.c_money = 500;
     }
 
     internal void init()
@@ -79,5 +79,10 @@ public class Money : MonoBehaviour
         this.money.c_money -= money;
 
         return true;
+    }
+
+    internal void AddMoney(int money)
+    {
+        this.money.c_money += money;
     }
 }

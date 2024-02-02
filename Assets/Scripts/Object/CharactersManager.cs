@@ -114,6 +114,7 @@ public class CharactersManager : MonoBehaviour
 
     public GameObject activate(string partName)
     {
+        //Debug.Log(partName);
         for (int i = 0; i < transform.childCount; i++)
         {
             var parentOfPart = transform.GetChild(i);
@@ -129,14 +130,14 @@ public class CharactersManager : MonoBehaviour
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"].SetActive(true);
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(false);
 
-                        ChangeShaderColor(new Color(1f, 1f, 1f, 1f));
+                        ChangeShaderColor(parentOfPart.name, new Color(1f, 1f, 1f, 1f));
                     }
                     else if (!activatePurchases[j].state && activatePurchases[j].name == partName)
                     {
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Complete"].SetActive(false);
                         GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(true);
 
-                        ChangeShaderColor(new Color(0, 0, 0, 1f));
+                        ChangeShaderColor(parentOfPart.name, new Color(0, 0, 0, 1f));
                     }
                 }
             }
@@ -202,24 +203,30 @@ public class CharactersManager : MonoBehaviour
         }
     }
 
-    public void ChangeShaderColor(Color color)
+    public void ChangeShaderColor(string name, Color color)
     {
+        if (name == null) return;
+
+        string sub = name.Substring(name.IndexOf('_') + 1).Trim();
+
         for (int i = 0; i < transform.childCount; i++)
         {
-            GameObject child = this.transform.GetChild(i).transform.GetChild(0).transform.GetChild(0).gameObject;
-
-            if (child.name == "Mesh")
+            if(this.transform.GetChild(i).name.Contains(sub))
             {
-                for (int j = 0; j < child.transform.childCount; j++)
+                GameObject child = this.transform.GetChild(i).transform.GetChild(0).transform.GetChild(0).gameObject;
+                if (child.name == "Mesh")
                 {
-                    child.transform.GetChild(j).GetComponent<Renderer>().material.SetColor("_BaseColor", color);
-                    child.transform.GetChild(j).GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+                    for (int j = 0; j < child.transform.childCount; j++)
+                    {
+                        child.transform.GetChild(j).GetComponent<Renderer>().material.SetColor("_BaseColor", color);
+                        child.transform.GetChild(j).GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+                    }
+                    return;
                 }
-                return;
-            }
 
-            child.GetComponent<Renderer>().material.SetColor("_BaseColor", color);
-            child.GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+                child.GetComponent<Renderer>().material.SetColor("_BaseColor", color);
+                child.GetComponent<Renderer>().material.SetColor("_1st_ShadeColor", color);
+            }
         }
     }
 }
