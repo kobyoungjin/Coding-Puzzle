@@ -96,8 +96,17 @@ public class PuzzleGame : MonoBehaviour
         GUIAgent.Instance.addListener("UI", "3_Ingame/RandomGacha/Result", () =>
         {
             GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result"].GetComponent<Button>().interactable = false;
-
         });
+
+        for (int i = 0; i < 8; i++)
+        {
+            for (int j = 0; j < 20; j++)
+            {
+                string temp = i + "-" + j;
+                PlayerPrefs.SetString(temp, "0");
+            }
+        }
+        PlayerPrefs.Save();
     }
 
     internal void init() //play 할때마다 실행됨
@@ -1191,8 +1200,25 @@ public class PuzzleGame : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        if(GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage" + Ingame.getStepNumber + "/ScrollPanel"].transform.GetChild(Ingame.getStageNumber - 1).transform.Find("60Coin").GetComponent<Button>().enabled != false)
-            GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage" + Ingame.getStepNumber + "/ScrollPanel"].transform.GetChild(Ingame.getStageNumber - 1).transform.Find("60Coin").gameObject.SetActive(true);
+        // 60벨
+        //Debug.Log(Ingame.getStepNumber + "-" + (Ingame.getStageNumber - 1));
+        string str = Ingame.getStepNumber.ToString() + "-" + (Ingame.getStageNumber - 1).ToString();
+        string temp = PlayerPrefs.GetString(str);
+
+        if(int.Parse(temp) == 0)
+        {
+            Money money = GUIAgent.Instance.GuiObjects["UI/Money"].GetComponent<Money>();
+            money.AddMoney(60);
+            money.init();
+
+            
+            PlayerPrefs.SetString(str, "1");
+            PlayerPrefs.Save();
+        }
+        
+
+        //if(GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage" + Ingame.getStepNumber + "/ScrollPanel"].transform.GetChild(Ingame.getStageNumber - 1).transform.Find("60Coin").GetComponent<Button>().enabled != false)
+        //   GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage" + Ingame.getStepNumber + "/ScrollPanel"].transform.GetChild(Ingame.getStageNumber - 1).transform.Find("60Coin").gameObject.SetActive(true);
 
         GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Clear"], true, GameManager.Close + GameManager.Delay);
         GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Panel"], false, GameManager.Close + GameManager.Delay);
@@ -1283,7 +1309,7 @@ public class PuzzleGame : MonoBehaviour
 
                     GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result/ResultImage"].GetComponent<Image>().sprite = ResourcesManager.Instance.sprites[gacha[randNumber].name];
                     GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result/ResultImage"].GetComponent<Image>().SetNativeSize();
-                    GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result/ResultImage"].transform.localScale = new Vector3(1.4f, 1.4f, 1.4f);
+                    GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result/ResultImage"].transform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
                 }
             }
         }

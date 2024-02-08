@@ -195,6 +195,7 @@ public class Level : MonoBehaviour
                         material.SetFloat("_Glossiness", 1.0f);
                         break;                    
                     case "column_m":
+                    case "pyramid":
                         material.SetFloat("_Metallic", 0);
                         material.SetFloat("_Glossiness", 1.0f);
                         break;
@@ -203,8 +204,7 @@ public class Level : MonoBehaviour
                     case "duck":
                     case "rocket":
                     case "fastfood01":
-                    case "fastfood02":
-                    case "pyramid":
+                    case "fastfood02":                    
                     case "leaf":
                     case "patternRock":
                         material.SetFloat("_Metallic", 0);

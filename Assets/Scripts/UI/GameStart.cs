@@ -137,6 +137,7 @@ namespace Robot.GUI
                         Ingame.getStageNumber = numOfStage;
                         Ingame.getStepNumber = numOfStep ;
                         Ingame.isChallenge = false;
+                        
 
                         #region 고쳐야할 부분
                         if (true)
@@ -156,8 +157,20 @@ namespace Robot.GUI
 
                         if (numOfStage == 1 && PuzzleGame.maxStage == 1 && numOfStep == 1 && PuzzleGame.maxStep == 1)
                         {
+                            GUIAgent.Instance.GuiObjects["UI/3_Ingame/Tutorial/Step1"].SetActive(true);
+                            GUIAgent.Instance.GuiObjects["UI/3_Ingame/Tutorial/Step2"].SetActive(false);
+
                             GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Tutorial"], true, GameManager.Close + GameManager.Delay);
                             GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Bottom/Base/Button_Hints"], true, GameManager.Close + GameManager.Delay);
+                        }
+                        else if (numOfStage == 2 && PuzzleGame.maxStage == 2 && numOfStep == 1 && PuzzleGame.maxStep == 1 && PlayerPrefs.GetInt("2stage") == 0)
+                        {
+                            GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Tutorial"], true, GameManager.Close + GameManager.Delay);
+
+                            GUIAgent.Instance.GuiObjects["UI/3_Ingame/Tutorial/Step1"].SetActive(false);
+                            GUIAgent.Instance.GuiObjects["UI/3_Ingame/Tutorial/Step2"].SetActive(true);
+                            PlayerPrefs.SetInt("2stage", 1);
+                            PlayerPrefs.Save();
                         }
                         else {
                             GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/3_Ingame/Tutorial"], false, GameManager.Close + GameManager.Delay);

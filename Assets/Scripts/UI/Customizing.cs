@@ -920,10 +920,9 @@ namespace Robot.GUI
                 {
                     PlayerPrefs.SetInt("hasRobot", 1);
 
-                    Debug.Log(activeName);
+                    //Debug.Log(activeName);
                     if (activeName != null)
                     {
-                        //Debug.Log(activeName);
                         if (activeName.Contains("bot"))
                         {
                             StartCoroutine(Complete(inputField, "bot"));

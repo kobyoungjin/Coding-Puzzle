@@ -185,7 +185,9 @@ public class GameManager : MonoBehaviour
         GUIAgent.Instance.registerObject("UI", "3_Ingame/Frame/Scanning/Complete/RetryBT");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/Frame/Scanning/Complete/NextBT");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/Tutorial");
+        GUIAgent.Instance.registerObject("UI", "3_Ingame/Tutorial/Step1");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/Tutorial/Step1/Main_camera");
+        GUIAgent.Instance.registerObject("UI", "3_Ingame/Tutorial/Step2");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/Panel");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/NextUpdateInfo");
         GUIAgent.Instance.registerObject("UI", "3_Ingame/NextUpdateInfo/UpdatePanel");

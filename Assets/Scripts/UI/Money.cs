@@ -16,7 +16,18 @@ public class Money : MonoBehaviour
     void Awake()
     {
         money = new Money();
-        money.c_money = 500;
+        //money.c_money = 50000;
+
+        if(PlayerPrefs.HasKey("money"))
+        {
+            money.c_money = PlayerPrefs.GetInt("money");
+        }
+        else
+        {
+            money.c_money = 0;
+            PlayerPrefs.SetInt("money", money.c_money);
+        }
+        PlayerPrefs.Save();
     }
 
     internal void init()
@@ -43,7 +54,9 @@ public class Money : MonoBehaviour
         GUIAgent.Instance.setSprite("UI", "Money/M_Number_StepTens", ResourcesManager.Instance.sprites[(temp / 10).ToString()]);        
         temp = money.c_money % 10;        
         GUIAgent.Instance.setSprite("UI", "Money/M_Number_StepUnits", ResourcesManager.Instance.sprites[(temp % 10).ToString()]);
-        
+
+        PlayerPrefs.SetInt("money", money.c_money);
+        PlayerPrefs.Save();
 
         //Debug.Log("만" + money.c_money / 10000 + "천" + (money.c_money % 10000) / 1000 + "백" + (money.c_money % 1000) / 100 + "십" + (money.c_money % 100) / 10 + "일" + (money.c_money % 10) % 10);
     }

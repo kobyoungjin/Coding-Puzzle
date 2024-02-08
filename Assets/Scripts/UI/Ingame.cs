@@ -113,8 +113,8 @@ namespace Robot.GUI
 
             PlayerPrefs.SetInt("step", 20);
             PlayerPrefs.SetInt("stage", 8);
-
-
+            PlayerPrefs.SetInt("2stage", 0);
+           
             var selectedRobot = GameObjectAgent.Instance.findChild("Object", "SelectedRobot");
             var parts = GameObjectAgent.Instance.findChild("Object", "Parts");
             var robot = GameObjectAgent.Instance.findChild("Object", "Robot");
@@ -148,6 +148,8 @@ namespace Robot.GUI
             // webCamHelper.returnToGameMode();
 
             Vector3 startPoint = Vector3.zero;
+
+            
 
             #endregion find object           
             #region add event
