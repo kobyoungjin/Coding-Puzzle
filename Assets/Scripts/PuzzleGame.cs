@@ -98,15 +98,22 @@ public class PuzzleGame : MonoBehaviour
             GUIAgent.Instance.GuiObjects["UI/3_Ingame/RandomGacha/Result"].GetComponent<Button>().interactable = false;
         });
 
-        for (int i = 0; i < 8; i++)
+        if(PlayerPrefs.HasKey(0 + "-" + 0))
         {
-            for (int j = 0; j < 20; j++)
-            {
-                string temp = i + "-" + j;
-                PlayerPrefs.SetString(temp, "0");
-            }
+            return;
         }
-        PlayerPrefs.Save();
+        else
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                for (int j = 0; j < 20; j++)
+                {
+                    string temp = i + "-" + j;
+                    PlayerPrefs.SetString(temp, "0");
+                }
+            }
+            PlayerPrefs.Save();
+        }
     }
 
     internal void init() //play 할때마다 실행됨

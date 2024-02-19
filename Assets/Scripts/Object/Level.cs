@@ -294,6 +294,7 @@ public class Level : MonoBehaviour
 
         string data = StreamAgent.Instance.readFile("Level", fileName);
         Debug.Log("Level" + fileName);
+        Debug.Log(data);
         mapData = Converter.Deserialize<EntityType.MapData2>(data);
         GUIAgent.Instance.GuiObjects["UI/3_Ingame/Bottom/Button/Play"].GetComponent<UnityEngine.UI.Button>().enabled = true;
     }

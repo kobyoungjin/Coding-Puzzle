@@ -920,16 +920,17 @@ namespace Robot.GUI
                 {
                     PlayerPrefs.SetInt("hasRobot", 1);
 
-                    //Debug.Log(activeName);
                     if (activeName != null)
                     {
                         if (activeName.Contains("bot"))
                         {
-                            StartCoroutine(Complete(inputField, "bot"));
+                            //StartCoroutine(Complete(inputField, "bot"));
+                            StartCoroutine(Complete("bot"));
                         }
                         else
                         {
-                            StartCoroutine(Complete(inputField, "characters"));
+                            //StartCoroutine(Complete(inputField, "characters"));
+                            StartCoroutine(Complete("characters"));
                         }
                     }
 
@@ -953,29 +954,33 @@ namespace Robot.GUI
                     //GameManager.Instance.transition();
                     GameObjectAgent.Instance.getComponent<GameManager>("UI").transition();
 
-                    //Debug.Log(activeName);
-                    if (activeName.Contains("bot"))
+                    Debug.Log(activeName);
+
+                    if(activeName != null)
                     {
-                        for (int i = 0; i < activePart.Length; i++)
+                        if (activeName.Contains("bot"))
+                        {
+                            for (int i = 0; i < activePart.Length; i++)
+                            {
+                                if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"].gameObject.activeSelf)
+                                {
+                                    AnimationAgent.Instance.setInteger(activePart[i].name, "State", 9);
+                                }
+                                else activePart[i].SetActive(false);
+                                activePart[i] = null;
+                            }
+                        }
+                        else
                         {
                             if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"].gameObject.activeSelf)
                             {
-                                AnimationAgent.Instance.setInteger(activePart[i].name, "State", 9);
+                                AnimationAgent.Instance.setInteger(activeCharacter.name, "State", 9);
                             }
-                            else activePart[i].SetActive(false);
-                            activePart[i] = null;
+                            else activeCharacter.SetActive(false);
+                            activeCharacter = null;
                         }
                     }
-                    else
-                    {
-                        if (GUIAgent.Instance.GuiObjects["UI/2_Customizing/Complete"].gameObject.activeSelf)
-                        {
-                            AnimationAgent.Instance.setInteger(activeCharacter.name, "State", 9);
-                        }
-                        else activeCharacter.SetActive(false);
-                        activeCharacter = null;
-                    }
-
+                    
 
                     GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/1_Lobby"], true, GameManager.Close + GameManager.Delay);
                     GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["Background/1_Lobby"], true, GameManager.Close + GameManager.Delay);
@@ -992,8 +997,9 @@ namespace Robot.GUI
                         GUIAgent.Instance.GuiObjects["UI/1_Lobby"].GetComponent<Lobby>().UseTutorial = false;
                         //GUIAgent.Instance.GuiObjects["UI/1_Lobby/Tutorial/TextBox/Hand"].transform.localPosition = new Vector3(354, -1470, 0);
                         GUIAgent.Instance.GuiObjects["UI/1_Lobby/Tutorial/GameStart"].GetComponent<Button>().onClick.Invoke();
-                        GUIAgent.Instance.GuiObjects["UI/7_GameStart/Space/Planets/1_Desert"].GetComponent<Button>().onClick.Invoke();
+                        GUIAgent.Instance.GuiObjects["UI/7_GameStart/Space/Planets/1_Earth"].GetComponent<Button>().onClick.Invoke();
                         GUIAgent.Instance.GuiObjects["UI/7_GameStart/Space/PlanetGuide/Button"].GetComponent<Button>().onClick.Invoke();
+                        GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/Money"], false);
                         // Utility.Instance.delayAction(GameManager.Close + GameManager.Delay, () => { GUIAgent.Instance.GuiObjects["UI/7_GameStart/Planet/Steps/Stage1/ScrollPanel/1"].GetComponent<Button>().onClick.Invoke(); });
 
                         LogSave.Trace(", [" + selectedRobot.transform.GetChild(0).name.Split('_')[1] + "], [Stage 1], [Enter] ");
@@ -1113,7 +1119,8 @@ namespace Robot.GUI
                 private static extern void CustomCompleteNotify(string name,string data);
         */
         Dictionary<string, JSONNode> dict = new Dictionary<string, JSONNode>();
-        IEnumerator Complete(Text inputField, string type)
+        //IEnumerator Complete(Text inputField, string type)
+        IEnumerator Complete(string type)
         {
             bool isComplete = true;
 
@@ -1142,12 +1149,12 @@ namespace Robot.GUI
 
             if (isComplete == true) //중복이 없으면 저장
             {
-                var obj = parts.GetComponent<PartsManager>().BotInfo;  //로봇
+                EntityType.BotInfo obj = null; // = parts.GetComponent<PartsManager>().BotInfo;  //로봇
                 GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Left"], false);
                 GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Right"], false);
                 if (type == "bot")
                 {
-                    //obj = parts.GetComponent<PartsManager>().BotInfo;
+                    obj = parts.GetComponent<PartsManager>().BotInfo;
                     parts.transform.rotation = Quaternion.identity;
                 }
                 else if (type == "characters")
@@ -1158,15 +1165,17 @@ namespace Robot.GUI
 
                 robot.transform.rotation = Quaternion.identity;
 
-                GUIAgent.Instance.setText("UI", "2_Customizing/Complete/Panel/Text/Name", inputField.text);
+                //GUIAgent.Instance.setText("UI", "2_Customizing/Complete/Panel/Text/Name", inputField.text);                
 
-                string botName = "save_" + inputField.text;
+                //string botName = "save_" + inputField.text;
+                string botName = "save_";
                 obj.selectedRobotName = botName;
                 nameOfSelected = botName;
                 //Debug.Log(selectedRobot.name);
 
                 // save
                 var data = Converter.Serialize(obj);
+                Debug.Log(data);
                 //dict.Add("selectedRobotName", JSONNode.Parse(""));
                 //dict.Add("Position", JSONNode.Parse(new Vector3(0.0f, 1f, 3f).ToString()));
                 //WriteStringToFile(dict);
@@ -1176,7 +1185,7 @@ namespace Robot.GUI
                 PlayerPrefs.SetString("name", saved);
                 PlayerPrefs.SetString("selectedRobotName", botName);
                 PlayerPrefs.Save();
-
+                StreamAgent.Instance.writeFile(data, "Assets/Resources/Level", "BotInfo", "json");
 #if UNITY_EDITOR
                 StreamWriter streamWriter = new StreamWriter("BotInfo.json");
                 streamWriter.Write(data);
@@ -1206,6 +1215,7 @@ namespace Robot.GUI
                                     returnPart.gameObject.SetActive(false);
                                 }
                             }
+                            
                         }
                         else if (type == "characters")
                         {
@@ -1221,6 +1231,7 @@ namespace Robot.GUI
                                 }
                             }
                         }
+                        break;
                     }
                     Destroy(returnRobot.gameObject);
 
@@ -1253,6 +1264,7 @@ namespace Robot.GUI
                 robotAudioSource.clip = completeClip;
                 robotAudioSource.Play();
                 // CustomCompleteNotify(inputField.text, data); //Module.OnCustomizingComplete = function(name, data) { console.log(name); console.log(data); }
+                
             }
         }
 
@@ -1265,8 +1277,7 @@ namespace Robot.GUI
 
             string selectedObjName = null;
 
-            if (selectedRobot.transform.GetChild(0).childCount != 0)
-                selectedObjName = selectedRobot.transform.GetChild(0).transform.GetChild(0).gameObject.name;
+            
             //GameObjectAgent.Instance.getComponent<GameManager>("UI").changerSprite();
 
             GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/Image/Gacha"].transform.GetChild(0).gameObject.SetActive(true); //가챠 변경 아이콘
@@ -1287,6 +1298,9 @@ namespace Robot.GUI
             GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Color/C"].SetActive(false);
             //GUIAgent.Instance.setSprite("UI", "2_Customizing/Frame/Image/Sticker", ResourcesManager.Instance.sprites["bt_sticker_normal"]); //스티커 아이콘
             //GUIAgent.Instance.setSprite("UI", "2_Customizing/Frame/ScrollPanel/Scale/Number/Number_3", ResourcesManager.Instance.sprites["number_" + 3 + "_select"]);
+
+            if (selectedRobot.transform.childCount > 0 && selectedRobot.transform.GetChild(0).childCount != 0)
+                selectedObjName = selectedRobot.transform.GetChild(0).transform.GetChild(0).gameObject.name;
 
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Parts/Head"], true);
             GameObjectAgent.Instance.setActive(GUIAgent.Instance.GuiObjects["UI/2_Customizing/Frame/ScrollPanel/Parts/Body"], false);

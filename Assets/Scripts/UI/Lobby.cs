@@ -16,6 +16,8 @@ namespace Robot.GUI
         //옵션창 활성화 여부
         bool isOption = false;
 
+        EntityType.BotInfo botInfo;
+
         void Start()
         {
             /* PlayerPrefs.SetInt("stage", 11);
@@ -40,6 +42,24 @@ namespace Robot.GUI
             //var dummyRobot = GameObjectAgent.Instance.findChild("Background", "1_Lobby/DummyBot");
 
             #endregion find object
+
+
+            setRobotData("botInfo");
+            if (botInfo.selectedRobotName != "")  // 캐릭터 불러오기
+            {                
+                for (int i = 0; i < botInfo.Parts.Length; i++)
+                {
+                    string character = botInfo.Parts[i].Name;
+                    Debug.Log(character);
+                    for (int k = 0; k < parts.transform.childCount; k++)
+                    {
+                        if (parts.transform.GetChild(k).name == character)
+                        {
+                            parts.transform.GetChild(k).transform.GetChild(0).SetParent(robot.transform.Find(botInfo.selectedRobotName).transform);
+                        }
+                    }
+                }
+            }
 
             #region set 1_Lobby
             {
@@ -206,7 +226,6 @@ namespace Robot.GUI
                         partsManager.activate("bot_arm_right_1black");
                         partsManager.activate("bot_leg_left_1black");
                         partsManager.activate("bot_leg_right_1black");
-                        //partsManager.activate("characters_1bear");
                     }
                     else  // 저장된 로봇이 있으면
                     {
@@ -238,6 +257,7 @@ namespace Robot.GUI
                     GameObjectAgent.Instance.delaySetActive(characters, false, GameManager.Close + GameManager.Delay);
                     GameObjectAgent.Instance.delaySetActive(gameObject, false, GameManager.Close + GameManager.Delay);
                     GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["Background/1_Lobby"], false, GameManager.Close + GameManager.Delay);
+                    GUIAgent.Instance.GuiObjects["UI/2_Customizing/Button/Purchase"].SetActive(false);
 
                     Utility.Instance.delayAction(GameManager.Close + GameManager.Delay, () =>
                     {
@@ -394,7 +414,8 @@ namespace Robot.GUI
         void OnEnable()
         {
             var selectedRobot = GameObjectAgent.Instance.findChild("Object", "SelectedRobot");
-            
+                       
+
             if (isLoaded)
             {
                 if (selectedRobot.transform.childCount > 0) //로비에 올때마다, 선택된 로봇이 있다면 -> 로봇이 화면 밖에서 걸어오도록 함
@@ -414,11 +435,14 @@ namespace Robot.GUI
 
                 else //선택된 로봇이 없다면 -> 다시 튜토리얼 켜기
                 {
-                    //  StartCoroutine(Loading(3.0f));
+                    //StartCoroutine(Loading(3.0f));
                 }
             }
             else
             {
+                //PlayerPrefs.SetInt("hasRobot", 0);
+                //PlayerPrefs.Save();
+
                 isLoaded = true;
                 GUIAgent.Instance.GuiObjects["UI/1_Lobby/Tutorial"].SetActive(false);
                 if (PlayerPrefs.HasKey("hasRobot") && PlayerPrefs.GetInt("hasRobot") == 1)
@@ -586,6 +610,15 @@ namespace Robot.GUI
             tutorial.Find("Step 1").gameObject.SetActive(true);
             tutorial.Find("Step 2").gameObject.SetActive(false);
             tutorial.gameObject.SetActive(false);
+        }
+
+        void setRobotData(string fileName)
+        {
+            if (fileName == null) return;
+
+            string data = StreamAgent.Instance.readFile("Level", fileName);
+            Debug.Log(data);
+            botInfo = Converter.Deserialize<EntityType.BotInfo>(data);
         }
 
         //private void OnApplicationQuit()

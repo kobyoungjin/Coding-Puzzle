@@ -133,7 +133,6 @@ namespace EntityType
     {
         [JsonFx.Json.JsonMember]
         public Part[] Parts { get; set; }
-        public Part Part { get; set; }
 
         [JsonFx.Json.JsonMember]
         public List<StickerInfo> StickerMesh { get; set; }
@@ -156,12 +155,15 @@ namespace EntityType
             int index = 0;
             if(bot.name == "Characters")
             {
+                Parts = new Part[1];
                 var activePart = bot.GetComponent<CharactersManager>().ActivePart;
 
                 if (activePart == null || activePart.gameObject.activeSelf == false) return;
 
                 var colorA = activePart.transform.GetChild(0).GetComponent<Renderer>().material.GetColor("_BaseColor");
-                Part = new Part(activePart.transform.parent.name + "/" + activePart.transform.name, colorA, activePart.transform.localPosition, activePart.transform.lossyScale, activePart.transform.localRotation);
+
+                Parts[index] = new Part(activePart.transform.parent.name + "/" + activePart.transform.name, colorA, activePart.transform.localPosition, activePart.transform.lossyScale, activePart.transform.localRotation);
+                return;
             }
             else
             {

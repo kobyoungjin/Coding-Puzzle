@@ -17,8 +17,8 @@ public class Money : MonoBehaviour
     {
         money = new Money();
         //money.c_money = 50000;
-
-        if(PlayerPrefs.HasKey("money"))
+        PlayerPrefs.SetInt("money", money.c_money);
+        if (PlayerPrefs.HasKey("money"))
         {
             money.c_money = PlayerPrefs.GetInt("money");
         }
