@@ -45,7 +45,7 @@ namespace Robot.GUI
 
 
             setRobotData("botInfo");
-            if (botInfo.selectedRobotName != "")  // 캐릭터 불러오기
+            if (botInfo.selectedRobotName != "" && PlayerPrefs.HasKey("selectedRobotName"))  // 캐릭터 불러오기
             {                
                 for (int i = 0; i < botInfo.Parts.Length; i++)
                 {
