@@ -43,7 +43,6 @@ namespace Robot.GUI
 
             #endregion find object
 
-
             setRobotData("botInfo");
             if (botInfo.selectedRobotName != "" && PlayerPrefs.HasKey("selectedRobotName"))  // 캐릭터 불러오기
             {                
