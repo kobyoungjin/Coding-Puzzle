@@ -505,7 +505,7 @@ namespace Robot.GUI
             GameObjectAgent.Instance.delaySetActive(selectedRobot, true);
             selectedRobot.transform.localPosition = startPos;
             selectedRobot.transform.localRotation = Quaternion.Euler(0f, 280f, 0f);
-            selectedRobot.transform.GetChild(0).localPosition = new Vector3(0.0f, -1.5f, 3f);
+            selectedRobot.transform.GetChild(0).localPosition = new Vector3(3.5f, 0.34f, 2.4f);
             selectedRobot.transform.GetChild(0).localRotation = Quaternion.Euler(0f, 0f, 0f);
             //selectedRobot.transform.Translate(0, -3.5f, 0);
             //}
@@ -546,7 +546,7 @@ namespace Robot.GUI
             if (selectedRobot.transform.childCount == 0) yield break;
             for (int i = 0; i < selectedRobot.transform.GetChild(0).childCount; i++) // 로봇 생성 후 로비에서 창고 입장시 에러
                 AnimationAgent.Instance.setInteger(selectedRobot.transform.GetChild(0).GetChild(i).name, "State", 6);
-            StartCoroutine(MoveAgent.Instance.turnRight(selectedRobot.transform.GetChild(0).gameObject, 45, 1f));
+            StartCoroutine(MoveAgent.Instance.turnRight(selectedRobot.transform.GetChild(0).gameObject, 75, 1f));
 
 
             yield return new WaitForSeconds(1f);
