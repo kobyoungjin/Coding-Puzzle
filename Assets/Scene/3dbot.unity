@@ -54559,8 +54559,8 @@ RectTransform:
   m_Father: {fileID: 397010455}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -430, y: -675}
   m_SizeDelta: {x: 243, y: 202}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -76393,10 +76393,10 @@ RectTransform:
   m_Father: {fileID: 397010455}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 815.00006, y: 574}
-  m_SizeDelta: {x: 394, y: 198}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 430, y: -675}
+  m_SizeDelta: {x: 246, y: 199}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1095271724
 MonoBehaviour:
@@ -76428,9 +76428,9 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 21300000, guid: 6563c797d58d5d84f9bc766c66a2bf66, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: d4e1cdaf2ca700b4da6be21ee547d110, type: 3}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 21300000, guid: 6563c797d58d5d84f9bc766c66a2bf66, type: 3}
+    m_DisabledSprite: {fileID: 21300000, guid: d4e1cdaf2ca700b4da6be21ee547d110, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -76511,7 +76511,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0eeb6119d25b4774f9da30d26505e235, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d4e1cdaf2ca700b4da6be21ee547d110, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -153825,12 +153825,12 @@ PrefabInstance:
     - target: {fileID: 3746488303859689793, guid: 34486d2d0a446904a99fd6e6ca03c94b,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 326
+      value: -335
       objectReference: {fileID: 0}
     - target: {fileID: 3746488303859689793, guid: 34486d2d0a446904a99fd6e6ca03c94b,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -647
+      value: -755
       objectReference: {fileID: 0}
     - target: {fileID: 3746488303859689793, guid: 34486d2d0a446904a99fd6e6ca03c94b,
         type: 3}

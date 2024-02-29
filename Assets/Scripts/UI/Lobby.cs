@@ -164,7 +164,7 @@ namespace Robot.GUI
                         GUIAgent.Instance.GuiObjects["UI/1_Lobby/Tutorial/Download"].SetActive(false);
                         GUIAgent.Instance.GuiObjects["UI/1_Lobby/Tutorial/Steps"].transform.Find("Step (2)").gameObject.SetActive(false);
                         GUIAgent.Instance.GuiObjects["UI/1_Lobby/Tutorial/Steps"].transform.Find("Step (3)").gameObject.SetActive(true);
-                        StartCoroutine(MoveTextBoxAndHand(1.5f, new Vector3(326.0f, -442.0f, 0)));
+                        StartCoroutine(MoveTextBoxAndHand(1.5f, new Vector3(412.0f, -744f, 0)));
                         GameObjectAgent.Instance.delaySetActive(GUIAgent.Instance.GuiObjects["UI/1_Lobby/Tutorial"], true, GameManager.Close + GameManager.Delay);
                     }
                 });
@@ -505,7 +505,7 @@ namespace Robot.GUI
             GameObjectAgent.Instance.delaySetActive(selectedRobot, true);
             selectedRobot.transform.localPosition = startPos;
             selectedRobot.transform.localRotation = Quaternion.Euler(0f, 280f, 0f);
-            selectedRobot.transform.GetChild(0).localPosition = new Vector3(3.5f, 0.34f, 2.4f);
+            selectedRobot.transform.GetChild(0).localPosition = new Vector3(3.5f, 0.34f, 2.1f);
             selectedRobot.transform.GetChild(0).localRotation = Quaternion.Euler(0f, 0f, 0f);
             //selectedRobot.transform.Translate(0, -3.5f, 0);
             //}
