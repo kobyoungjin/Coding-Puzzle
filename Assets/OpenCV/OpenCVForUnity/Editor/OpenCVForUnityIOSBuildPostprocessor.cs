@@ -50,7 +50,7 @@ namespace OpenCVForUnity
 #if UNITY_5_0 || UNITY_5_1 || UNITY5_2
                                 string target = proj.TargetGuidByName ("Unity-iPhone");
 #else
-                string target = proj.TargetGuidByName (PBXProject.GetUnityTargetName ());
+                string target = proj.GetUnityFrameworkTargetGuid();  //TargetGuidByName (PBXProject.GetUnityTargetName ());
 #endif
 
 #if UNITY_2018_1_OR_NEWER
